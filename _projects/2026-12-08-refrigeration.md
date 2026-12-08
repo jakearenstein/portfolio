@@ -9,6 +9,24 @@ imagealt: "Temperature-entropy diagram of the R-1234yf refrigeration cycle showi
 featured: true
 ---
 
+<style>
+  .project .cycle-configuration th,
+  .project .state-table th,
+  .project .cycle-configuration td:nth-child(-n+2),
+  .project .state-table td:not(:nth-child(2)) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  .project .state-table {
+    font-size: 0.8rem;
+  }
+  .project .state-table th,
+  .project .state-table td {
+    padding-right: 0.45rem;
+    overflow-wrap: normal;
+  }
+</style>
+
 *Figure 1. R-1234yf temperature-entropy diagram. The saturation boundary is plotted from the supplied property data; process paths are schematic.*
 
 ## Project Overview
@@ -38,6 +56,7 @@ The vapor-compression refrigeration cycle consists of four processes:
 | 2 → 3 | Condenser | Heat rejection at constant pressure |
 | 3 → 4 | Expansion valve | Constant enthalpy; pressure decreases |
 | 4 → 1 | Evaporator | Heat absorption at constant pressure and temperature |
+{: .cycle-configuration}
 
 ## Part A: Operating Pressures
 
@@ -46,13 +65,13 @@ Using the R-1234yf saturated-temperature table:
 At 5°C:
 
 $$
-P_1=P_4=P_{\mathrm{sat}}=3.73075\,\mathrm{bar\ absolute}=373.075\,\mathrm{kPa}
+P_1=P_4=P_{\mathrm{sat}}=3.73075\,\mathrm{bar}=373.075\,\mathrm{kPa}
 $$
 
 At 50°C:
 
 $$
-P_2=P_3=P_{\mathrm{sat}}=13.023\,\mathrm{bar\ absolute}=1302.3\,\mathrm{kPa}
+P_2=P_3=P_{\mathrm{sat}}=13.023\,\mathrm{bar}=1302.3\,\mathrm{kPa}
 $$
 
 The pressure ratio is:
@@ -71,7 +90,7 @@ The following values were taken directly from the Temperature Table worksheet of
 
 | Property | Units | At 5°C | At 50°C |
 |---|---|---:|---:|
-| Saturation pressure | bar absolute | 3.73075 | 13.023 |
+| Saturation pressure | bar | 3.73075 | 13.023 |
 | Saturated liquid enthalpy, h_f | kJ/kg | 206.51 | 269.85 |
 | Saturated vapor enthalpy, h_g | kJ/kg | 366.52 | 391.98 |
 | Saturated liquid entropy, s_f | kJ/(kg·K) | 1.0234 | 1.2312 |
@@ -191,25 +210,24 @@ s_2&\approx1.6092+0.63287(1.628724-1.6092)\\
 \end{aligned}
 $$
 
-These auxiliary estimates are not used to calculate cycle performance.
+These estimates are not used to calculate cycle performance.
 
 ### Thermodynamic State Table — R-1234yf
 
-| State | Phase | Pressure (bar abs.) | Temperature (°C) | h (kJ/kg) | s (kJ/(kg·K)) | v (m³/kg) | Quality |
+| State | Phase | Pressure (bar) | Temperature (°C) | h (kJ/kg) | s (kJ/(kg·K)) | v (m³/kg) | Quality |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 1 | Saturated vapor | 3.73075 | 5 | 366.52 | 1.5987 | 0.048235 | 1 |
 | 2s | Saturated mixture | 13.023 | 50 | 388.59 | 1.5987 | — | 0.97222 |
 | 2 | Superheated vapor | 13.023 | ≈53.16 | 395.94 | ≈1.62156 | — | N/A |
 | 3 | Saturated liquid | 13.023 | 50 | 269.85 | 1.2312 | — | 0 |
 | 4 | Saturated mixture | 3.73075 | 5 | 269.85 | 1.25113 | — | 0.39585 |
+{: .state-table}
 
 State 4 entropy, used for the diagram:
 
 $$
 s_4=1.0234+0.39585(1.5987-1.0234)=1.25113\,\mathrm{kJ/(kg\cdot K)}
 $$
-
-Dashes indicate properties not required for this analysis.
 
 ## Part C: System Performance
 
@@ -283,8 +301,8 @@ $$
 
 | Quantity | R-134a | R-1234yf | Change |
 |---|---:|---:|---:|
-| Evaporator Pressure (bar abs.) | 3.626 | 3.73075 | +2.89% |
-| Condenser Pressure (bar abs.) | 13.189 | 13.023 | −1.26% |
+| Evaporator Pressure (bar) | 3.626 | 3.73075 | +2.89% |
+| Condenser Pressure (bar) | 13.189 | 13.023 | −1.26% |
 | Compressor Pressure Ratio | 3.64 | 3.4907 | −4.10% |
 | Refrigeration Effect (kJ/kg) | 129.20 | 96.67 | −25.18% |
 | Mass Flow Rate (kg/s) | 0.05031 | 0.067239 | +33.65% |
@@ -297,8 +315,6 @@ $$
 | Cooling Capacity (kW) | 6.50 | 6.50 | 0% |
 | Evaporator Temperature (°C) | 5 | 5 | Unchanged |
 | Condenser Temperature (°C) | 50 | 50 | Unchanged |
-
-Absolute discharge enthalpies are included for completeness, but a percentage change is omitted because the two property tables may use different enthalpy reference states.
 
 ### Calculations
 
