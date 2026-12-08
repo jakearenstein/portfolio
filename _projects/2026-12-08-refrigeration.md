@@ -1,4 +1,6 @@
 ---
+layout: project
+math: true
 title: "Air Conditioning System Redesign"
 description: "A comparative thermodynamic analysis of R-134a and R-1234yf in an automotive vapor-compression refrigeration system."
 technologies: [Thermodynamics, Engineering Design, Excel]
@@ -6,6 +8,8 @@ image: /assets/images/refrigeration-ts.png
 imagealt: "Temperature-entropy diagram of the R-1234yf refrigeration cycle showing the saturation dome and five thermodynamic states"
 featured: true
 ---
+
+*Figure 1. R-1234yf temperature-entropy diagram. The saturation boundary is plotted from the supplied property data; process paths are schematic.*
 
 ## Project Overview
 
@@ -34,10 +38,6 @@ The vapor-compression refrigeration cycle consists of four processes:
 | 2 → 3 | Condenser | Heat rejection at constant pressure |
 | 3 → 4 | Expansion valve | Constant enthalpy; pressure decreases |
 | 4 → 1 | Evaporator | Heat absorption at constant pressure and temperature |
-
-![Temperature-entropy diagram showing the refrigeration cycle and ideal compression]({{ '/assets/images/refrigeration-ts.png' | relative_url }})
-
-*Figure 1. R-1234yf temperature-entropy diagram. The saturation boundary is plotted from the supplied property data; process paths are schematic.*
 
 ## Part A: Operating Pressures
 
