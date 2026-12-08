@@ -76,8 +76,10 @@ The following values were taken directly from the Temperature Table worksheet of
 | Saturated vapor enthalpy, h_g | kJ/kg | 366.52 | 391.98 |
 | Saturated liquid entropy, s_f | kJ/(kg·K) | 1.0234 | 1.2312 |
 | Saturated vapor entropy, s_g | kJ/(kg·K) | 1.5987 | 1.6092 |
-| Saturated liquid specific volume, v_f | m³/kg | 0.00086178 | 0.00100969 |
+| Saturated liquid specific volume, v_f | m³/kg | 8.62 × 10⁻⁴ | 1.01 × 10⁻³ |
 | Saturated vapor specific volume, v_g | m³/kg | 0.048235 | 0.01318 |
+
+<!-- Original v_f table entries retained for calculations: 5°C = 0.00086178 m³/kg (source: 0.0008617783564291517); 50°C = 0.00100969 m³/kg (source: 0.001009693053311793). -->
 
 Both required saturation temperatures are listed explicitly, so interpolation between saturation-temperature table entries is not necessary.
 
