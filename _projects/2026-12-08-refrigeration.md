@@ -281,26 +281,26 @@ $$
 
 ### Performance Comparison
 
-| Quantity | Units | R-134a | R-1234yf | Change |
-|---|---|---:|---:|---:|
-| Evaporator pressure | bar abs. | 3.626 | 3.73075 | +2.89% |
-| Condenser pressure | bar abs. | 13.189 | 13.023 | −1.26% |
-| Compressor pressure ratio | — | 3.64 | 3.4907 | −4.10% |
-| Refrigeration effect | kJ/kg | 129.20 | 96.67 | −25.18% |
-| Mass flow rate | kg/s | 0.05031 | 0.067239 | +33.65% |
-| Compressor discharge enthalpy | kJ/kg | 286.22 | 395.94 | — |
-| Compressor power | kW | 1.79 | 1.978397 | +10.52% |
-| Cooling COP | — | 3.63 | 3.28549 | −9.49% |
-| Condenser heat rejection | kW | 8.29 | 8.478397 | +2.27% |
-| Compressor inlet volume flow | m³/h | 10.19 | 11.6758 | +14.58% |
-| Relative compressor displacement | — | 1.000 | 1.1458 | +14.58% |
-| Cooling capacity | kW | 6.50 | 6.50 | 0% |
-| Evaporator temperature | °C | 5 | 5 | Unchanged |
-| Condenser temperature | °C | 50 | 50 | Unchanged |
+| Quantity | R-134a | R-1234yf | Change |
+|---|---:|---:|---:|
+| Evaporator Pressure (bar abs.) | 3.626 | 3.73075 | +2.89% |
+| Condenser Pressure (bar abs.) | 13.189 | 13.023 | −1.26% |
+| Compressor Pressure Ratio | 3.64 | 3.4907 | −4.10% |
+| Refrigeration Effect (kJ/kg) | 129.20 | 96.67 | −25.18% |
+| Mass Flow Rate (kg/s) | 0.05031 | 0.067239 | +33.65% |
+| Compressor Discharge Enthalpy (kJ/kg) | 286.22 | 395.94 | — |
+| Compressor Power (kW) | 1.79 | 1.978397 | +10.52% |
+| Cooling COP | 3.63 | 3.28549 | −9.49% |
+| Condenser Heat Rejection (kW) | 8.29 | 8.478397 | +2.27% |
+| Compressor Inlet Volume Flow (m³/h) | 10.19 | 11.6758 | +14.58% |
+| Relative Compressor Displacement | 1.000 | 1.1458 | +14.58% |
+| Cooling Capacity (kW) | 6.50 | 6.50 | 0% |
+| Evaporator Temperature (°C) | 5 | 5 | Unchanged |
+| Condenser Temperature (°C) | 50 | 50 | Unchanged |
 
 Absolute discharge enthalpies are included for completeness, but a percentage change is omitted because the two property tables may use different enthalpy reference states.
 
-### D1–D7: Calculations
+### Calculations
 
 **1. Mass flow rate**
 
@@ -370,7 +370,7 @@ $$
 \frac{3.4907-3.64}{3.64}\times100\%=\boxed{-4.10\%}
 $$
 
-### D8: Engineering Discussion
+### Why might changing the refrigerant require changes to the compressor and expansion valve even when the cooling capacity and evaporator temperature are unchanged?
 
 R-1234yf has a lower refrigeration effect per unit mass, requiring a higher mass flow rate to maintain the same cooling capacity. This requires a 14.58% increase in compressor displacement, assuming constant compressor speed and volumetric efficiency. The expansion valve may also need to be resized or recalibrated to accommodate the increased mass flow rate and different operating pressures.
 
@@ -382,6 +382,5 @@ These results demonstrate why a refrigerant conversion may require changes to sy
 
 ## References
 
-- MAE 2210 Homework #11, *Automobile Air-Conditioning System: R-134a Baseline and Conversion to R-1234yf*, Fall 2026.
 - Supplied R-1234yf property spreadsheet, Temperature Table worksheet (saturation properties, based on ASHRAE data).
 - Supplied R-1234yf textbook-format superheated vapor property tables, pressure blocks at 13 and 14 bar.
