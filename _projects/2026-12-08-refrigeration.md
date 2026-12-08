@@ -386,7 +386,7 @@ $$
 \frac{3.4907-3.64}{3.64}\times100\%=\boxed{-4.10\%}
 $$
 
-### Why must system components be resized?
+### Why might components need resizing?
 
 R-1234yf has a lower refrigeration effect per unit mass, requiring a higher mass flow rate to maintain the same cooling capacity. This requires a 14.58% increase in compressor displacement, assuming constant compressor speed and volumetric efficiency. The expansion valve may also need to be resized or recalibrated to accommodate the increased mass flow rate and different operating pressures.
 
