@@ -4,8 +4,8 @@ math: true
 title: "Lightweight Pedestrian Truss Bridge"
 description: "Design and structural verification of a 12-meter steel truss bridge using statics, buckling, and deflection analysis."
 technologies: [Statics, Mechanics of Materials, Truss Analysis, Structural Design]
-image: /assets/images/bridge-geometry.svg
-imagealt: "Dimensioned side elevation of the final bridge truss"
+image: /assets/images/bridge-geometry-hand.jpg
+imagealt: "Handwritten final truss member sizing diagram"
 featured: false
 ---
 
@@ -20,7 +20,7 @@ featured: false
 .project .bridge-table-wrap td:not(:first-child) { white-space:nowrap; }
 </style>
 
-*Figure 1. Dimensioned side elevation of the final truss. Tube labels show outside diameter × wall thickness in millimeters.*
+*Figure 1. Original handwritten member sizing diagram. Labels indicate outside diameters in millimeters; all tubes have a 2 mm wall thickness.*
 
 ## Executive Summary
 
@@ -46,7 +46,7 @@ The final idealized design has a combined longitudinal truss mass of **144.62 kg
 
 The truss consists of six joints and nine members. The lower level has three 4 m panels, and the upper level is 3 m above the deck. A pin at A restrains both vertical and horizontal translations, while a roller at B restrains vertical translation only. The two trusses are spaced 2 m apart and receive equal load transfer. Deck framing and lateral bracing are conceptual and are not worried about in this analysis.
 
-The dimensioned elevation above shows one longitudinal truss.
+The handwritten elevation above shows one longitudinal truss with three 4 m panels, a 3 m height, and a 12 m span.
 
 <div class="bridge-table-wrap" markdown="1">
 
@@ -237,9 +237,9 @@ $$
 
 The remaining member forces were obtained using joint equilibrium and Truzme, as recorded in the handwritten calculations. The results were also checked using the matrix stiffness method.
 
-<img src="{{ '/assets/images/bridge-forces.svg' | relative_url }}" alt="Final member forces, joint loads, and support reactions" class="portfolio-figure">
+<img src="{{ '/assets/images/bridge-forces-hand.jpg' | relative_url }}" alt="Final member forces, joint loads, and support reactions" class="portfolio-figure">
 
-*Figure 2. Final joint loads, support reactions, and axial member forces. C = compression and T = tension. All magnitudes are in kN.*
+*Figure 2. Original handwritten final member-force diagram, including self-weight. Values in the sketch are rounded; the table provides the more precise results.*
 
 <div class="bridge-table-wrap" markdown="1">
 
