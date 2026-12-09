@@ -1,4 +1,6 @@
 ---
+layout: project
+math: true
 title: "Lightweight Pedestrian Truss Bridge"
 description: "Design and structural verification of a 12-meter steel pedestrian bridge for ENGRD 2020."
 technologies: [Statics, Mechanics of Materials, Truss Analysis, Truzme, Structural Design]
@@ -7,7 +9,16 @@ imagealt: "Dimensioned side elevation of the proposed steel truss with nine circ
 featured: false
 ---
 
-## Executive Summary
+<style>
+.project .bridge-results { font-size: 0.9rem; }
+.project .bridge-results th { white-space: nowrap; }
+.project .bridge-results td { overflow-wrap: normal; }
+.project .bridge-equations mjx-container { padding: 0.25rem 0; }
+</style>
+
+*Figure 1. Dimensioned elevation of the final longitudinal truss.*
+
+## Design Overview
 
 For this project, I developed a steel truss bridge intended to span a 12-meter gorge in Ithaca. The bridge uses two identical longitudinal trusses, each carrying half of the specified 30 kN pedestrian load. My design uses hollow circular steel members sized according to their axial forces and resistance to buckling. I first analyzed the truss under pedestrian loading alone, selected member dimensions, and then repeated the analysis with member self-weight included.
 
@@ -22,14 +33,13 @@ The final idealized design has a combined longitudinal truss mass of **144.62 kg
 | Minimum factor of safety | 2.064 | Pass (idealized model) |
 | Maximum vertical deflection | 4.089 mm | Pass (25 mm limit) |
 | Longitudinal truss mass | 144.62 kg | Baseline retained |
+{: .bridge-results}
 
 ## Geometry and Design Approach
 
 The truss consists of six joints and nine members. The lower chord has three 4 m panels, and the upper chord is 3 m above the deck. A pin at A restrains both translations, while a roller at B restrains vertical translation only. The two trusses are spaced 2 m apart and receive equal pedestrian loads. Deck framing and lateral bracing are conceptual and are not sized in this analysis.
 
-![Final dimensioned truss side elevation]({{ '/assets/images/bridge-geometry.svg' | relative_url }})
-
-*Figure 1. Final side elevation of one longitudinal truss. Dimensions at members are outside diameter × wall thickness in millimeters. The two identical trusses are spaced 2 m apart.*
+The elevation above specifies outside diameter × wall thickness in millimeters. Both longitudinal trusses are spaced 2 m apart.
 
 | Joint | x (m) | y (m) |
 |---|---:|---:|
@@ -39,8 +49,15 @@ The truss consists of six joints and nine members. The lower chord has three 4 m
 | F | 8 | 0 |
 | E | 8 | 3 |
 | B | 12 | 0 |
+{: .bridge-results}
 
-The determinacy count is m + r = 9 + 3 = 12 = 2j. The connected triangulated geometry is stable in the plane under the assumed supports. CF is necessary to prevent the central panel from becoming a mechanism, even though it carries no axial force in the selected symmetric gravity load case.
+The determinacy count is:
+
+$
+m+r=9+3=12=2j
+$
+
+ The connected triangulated geometry is stable in the plane under the assumed supports. CF is necessary to prevent the central panel from becoming a mechanism, even though it carries no axial force in the selected symmetric gravity load case.
 
 ## Preliminary Loading and Free-Body Analysis
 
@@ -51,13 +68,44 @@ The total uniformly distributed pedestrian load is 30 kN. Each longitudinal trus
 | A, B | 2.5 each |
 | D, F | 5.0 each |
 | C, E | 0 |
+{: .bridge-results}
 
-Taking moments about A gives 12B_y − 5(4) − 5(8) − 2.5(12) = 0. Thus B_y = 7.5 kN, A_y = 7.5 kN and A_x = 0. The inclined end members form 3–4–5 triangles, so sin θ = 0.6 and cos θ = 0.8.
+### Support Reactions
+
+Taking moments about A and applying force equilibrium:
+
+$
+\begin{aligned}
+\sum M_A&=12B_y-5(4)-5(8)-2.5(12)=0\\
+B_y&=7.5\,\mathrm{kN}\\
+\sum F_y&=A_y+B_y-15=0
+\end{aligned}
+$
+
+$
+\boxed{A_y=B_y=7.5\,\mathrm{kN},\quad A_x=0}
+$
+
+The inclined end members form 3–4–5 triangles:
+
+$
+\sin\theta=\frac35,\qquad \cos\theta=\frac45
+$
+
+### Method of Joints
 
 At joint A, assuming tension positive:
 
-- Vertical equilibrium: 7.5 − 2.5 + 0.6F_AC = 0, giving F_AC = −8.333 kN (compression).
-- Horizontal equilibrium: F_AD + 0.8F_AC = 0, giving F_AD = 6.667 kN (tension).
+$
+\begin{aligned}
+\sum F_y&=7.5-2.5+0.6F_{AC}=0\\
+F_{AC}&=\boxed{-8.333\,\mathrm{kN}}\\
+\sum F_x&=F_{AD}+0.8F_{AC}=0\\
+F_{AD}&=\boxed{6.667\,\mathrm{kN}}
+\end{aligned}
+$
+
+A negative result indicates compression; a positive result indicates tension.
 
 At D, F_DF = F_AD and F_CD = 5 kN. At B, F_BE = −8.333 kN and F_BF = 6.667 kN. At E, F_CE = −6.667 kN and F_EF = 5 kN. At F, horizontal equilibrium gives F_CF = 0. The handwritten free-body diagrams and original calculations appear on pages 1–2 of the calculation record described below.
 
@@ -71,18 +119,49 @@ The selected material is steel, modeled using the following nominal properties (
 | Yield strength | 345 MPa |
 | Density | 7,850 kg/m³ |
 | Gravitational acceleration | 9.81 m/s² |
+{: .bridge-results}
 
 I selected hollow circular sections because moving material away from the centroid increases the second moment of area relative to a solid section of the same area, while the circular geometry provides equal bending stiffness about centroidal axes. This is especially useful for the long compression members, which are controlled by buckling rather than yielding.
 
-For outside diameter D, inside diameter d and wall thickness t = 2 mm:
+### Circular Tube Properties
 
-- d = D − 2t
-- A = π(D² − d²)/4
-- I = π(D⁴ − d⁴)/64
+For outside diameter D, inside diameter d and wall thickness 2 mm:
 
-The preliminary minimum area is A_min = 2|F|/σ_y. For AC and BE, A_min = 48.31 mm²; for CE and the lower chord, 38.65 mm²; for CD and EF, 28.99 mm². Euler buckling requires I_min = 2|F|(KL)²/(π²E), using K = 1 for ideal pinned ends. The preliminary I_min is approximately 211,086 mm⁴ for AC/BE and 108,076 mm⁴ for CE.
+$
+\begin{aligned}
+d&=D-2t\\
+A&=\frac{\pi}{4}(D^2-d^2)\\
+I&=\frac{\pi}{64}(D^4-d^4)
+\end{aligned}
+$
 
-For AC, selecting D = 70 mm and d = 66 mm gives A = 427.26 mm² and I = 247,167.94 mm⁴. The remaining dimensions follow the same equations.
+### Minimum Required Section Properties
+
+The preliminary minimum area is:
+
+$
+A_{\min}=\frac{FS\,|F|}{\sigma_y}=\frac{2|F|}{345}
+$
+
+ For AC and BE, A_min = 48.31 mm²; for CE and the lower chord, 38.65 mm²; for CD and EF, 28.99 mm². Euler buckling, using an effective length factor of 1 for ideal pinned ends, requires:
+
+$
+I_{\min}=\frac{FS\,|F|(KL)^2}{\pi^2E}
+$
+
+ The preliminary I_min is approximately 211,086 mm⁴ for AC/BE and 108,076 mm⁴ for CE.
+
+For AC, selecting an outside diameter of 70 mm and an inside diameter of 66 mm gives:
+
+$
+\begin{aligned}
+A_{AC}&=\frac{\pi}{4}(70^2-66^2)=427.26\,\mathrm{mm^2}\\
+I_{AC}&=\frac{\pi}{64}(70^4-66^4)\\
+&=247167.94\,\mathrm{mm^4}
+\end{aligned}
+$
+
+The remaining dimensions follow the same equations.
 
 | Member(s) | OD (mm) | ID (mm) | Length (m) | Area (mm²) | I (mm⁴) |
 |---|---:|---:|---:|---:|---:|
@@ -91,12 +170,25 @@ For AC, selecting D = 70 mm and d = 66 mm gives A = 427.26 mm² and I = 247,167.
 | AD, DF, BF | 25 | 21 | 4 | 144.51 | 9,628.20 |
 | CD, EF | 20 | 16 | 3 | 113.10 | 4,636.99 |
 | CF | 40 | 36 | 5 | 238.76 | 43,215.75 |
+{: .bridge-results}
 
 CF was assigned a nominal 40 mm tube to retain rigidity. Its zero-force result does not establish capacity under different load distributions. The tube dimensions are nominal design choices, not verified catalog sizes.
 
 ## Member Self-Weight and Final Forces
 
-The weight of a member is W = ρALg. For AC, W = 7850(427.26 × 10⁻⁶)(5)(9.81) = 164.51 N. Half of each member's weight is assigned to each endpoint, preserving the ideal pin-jointed loading model. The total member weight per truss is 0.70934 kN.
+### Member Weight
+
+The weight of each member is calculated using its actual section area:
+
+$
+\begin{aligned}
+W_i&=\rho A_iL_ig\\
+W_{AC}&=7850(427.26\times10^{-6})(5)(9.81)\\
+&=164.51\,\mathrm{N}
+\end{aligned}
+$
+
+ Half of each member's weight is assigned to each endpoint, preserving the ideal pin-jointed loading model. The total member weight per truss is 0.70934 kN.
 
 | Joint | Self-weight (kN) | Total downward force (kN) |
 |---|---:|---:|
@@ -106,14 +198,37 @@ The weight of a member is W = ρALg. For AC, W = 7850(427.26 × 10⁻⁶)(5)(9.8
 | D | 0.05758 | 5.05758 |
 | E | 0.14661 | 0.14661 |
 | F | 0.10355 | 5.10355 |
+{: .bridge-results}
+
+### Updated Support Reactions
 
 Taking moments about A with all nodal loads gives:
 
-12B_y − 4(0.19258 + 5.05758) − 8(0.14661 + 5.10355) − 12(2.60451) = 0.
+$
+\begin{aligned}
+0={}&12B_y-4(0.19258+5.05758)\\
+&-8(0.14661+5.10355)-12(2.60451)\\
+B_y={}&7.85467\,\mathrm{kN}
+\end{aligned}
+$
 
-Therefore B_y = 7.85467 kN, A_y = 15.70934 − B_y = 7.85467 kN and A_x = 0.
+$
+\boxed{A_y=B_y=7.85467\,\mathrm{kN},\quad A_x=0}
+$
 
-At joint A, the updated equation is 7.85467 − 2.60451 + 0.6F_AC = 0, giving F_AC = −8.75026 kN and F_AD = 7.00021 kN. The remaining forces are obtained through joint equilibrium. My notes on page 8 record the use of Truzme for the remaining member forces; the numerical table below was also checked using a matrix stiffness calculation.
+### Updated Member Forces
+
+At joint A:
+
+$
+\begin{aligned}
+0&=7.85467-2.60451+0.6F_{AC}\\
+F_{AC}&=-8.75026\,\mathrm{kN}\\
+F_{AD}&=-0.8F_{AC}=7.00021\,\mathrm{kN}
+\end{aligned}
+$
+
+ The remaining forces are obtained through joint equilibrium. My notes on page 8 record the use of Truzme for the remaining member forces; the numerical table below was also checked using a matrix stiffness calculation.
 
 ![Final free-body and member force diagram]({{ '/assets/images/bridge-forces.svg' | relative_url }})
 
@@ -130,10 +245,27 @@ At joint A, the updated equation is 7.85467 − 2.60451 + 0.6F_AC = 0, giving F_
 | CD | 5.00000 | 5.05758 | Tension |
 | EF | 5.00000 | 5.10355 | Tension |
 | CF | 0.00000 | 0.00000 | Zero force |
+{: .bridge-results}
 
 ## Final Strength Verification
 
-Yielding is checked using FS_y = σ_y A/|F|. Compression members are also checked using Euler buckling, FS_b = π²EI/(|F|(KL)²), with K = 1. For example, AC has FS_y = 345(427.26)/8750.26 = 16.846 and FS_b = π²(200000)(247167.94)/(8750.26 × 5000²) = 2.230.
+### Yielding and Euler Buckling
+
+Yielding is checked for every loaded member; Euler buckling is checked for compression members.
+
+$
+FS_y=\frac{\sigma_y A}{|F|},\qquad FS_b=\frac{\pi^2EI}{|F|(KL)^2}
+$
+
+For AC, using the actual force and section properties:
+
+$
+\begin{aligned}
+FS_{y,AC}&=\frac{345(427.26)}{8750.26}=16.846\\
+FS_{b,AC}&=\frac{\pi^2(200000)(247167.94)}{8750.26(5000)^2}\\
+&=\boxed{2.230}
+\end{aligned}
+$
 
 | Member | Axial stress magnitude (MPa) | Yielding FOS | Euler buckling FOS | Governing FOS |
 |---|---:|---:|---:|---:|
@@ -146,6 +278,7 @@ Yielding is checked using FS_y = σ_y A/|F|. Compression members are also checke
 | CD | 44.719 | 7.715 | — | 7.715 |
 | EF | 45.125 | 7.645 | — | 7.645 |
 | CF | 0.000 | — | — | — |
+{: .bridge-results}
 
 The minimum factor of safety is **2.064**, governed by Euler buckling of CE. The smallest yielding factor of safety is 7.122, occurring in the lower chord. CF is unloaded for this case, so a load-based factor of safety is not applicable. Its nominal allowable compression at FS = 2 is about 1.706 kN; it should be checked under asymmetric loading before any real implementation.
 
@@ -153,11 +286,20 @@ The minimum factor of safety is **2.064**, governed by Euler buckling of CE. The
 
 I used the unit-load method to calculate vertical displacement. A downward 1 N virtual load is applied at the joint of interest, with the actual loads removed. The virtual reactions for a load at D are A_y′ = 2/3 N and B_y′ = 1/3 N. The virtual member force coefficients follow from the same joint equilibrium equations used in the real load case.
 
-δ = Σ(Nᵢ nᵢ Lᵢ / AᵢE)
+$
+\delta_j=\sum_{i=1}^{9}\frac{N_i n_{ij}L_i}{A_iE}
+$
 
 Here N is the real member force in N, n is the virtual member force per unit load, L is in mm, A is in mm², and E is in N/mm². Positive displacement is downward.
 
-For AC under a virtual load at D, n_AC = −10/9. Its contribution is (−8750.26)(−10/9)(5000)/(427.26 × 200000) = 0.5689 mm.
+For AC under a virtual load at D, the virtual coefficient is −10/9. Its contribution is:
+
+$
+\begin{aligned}
+\delta_{D,AC}&=\frac{(-8750.26)(-10/9)(5000)}{427.26(200000)}\\
+&=0.5689\,\mathrm{mm}
+\end{aligned}
+$
 
 | Member | n for C | n for D | n for E | n for F | Contribution at D (mm) |
 |---|---:|---:|---:|---:|---:|
@@ -170,6 +312,7 @@ For AC under a virtual load at D, n_AC = −10/9. Its contribution is (−8750.2
 | CD | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 0.6708 |
 | EF | 0.3333 | 0.3333 | -0.3333 | 0.6667 | 0.2256 |
 | CF | -0.5556 | -0.5556 | 0.5556 | 0.5556 | 0.0000 |
+{: .bridge-results}
 
 Summing the contributions gives δ_D = 4.08948 mm. A and B have zero vertical displacement by definition of the supports. The other joints were evaluated using the corresponding unit loads. The results can also be checked by noting that the elongation of CD equals δ_D − δ_C and the elongation of EF equals δ_F − δ_E.
 
@@ -181,16 +324,31 @@ Summing the contributions gives δ_D = 4.08948 mm. A and B have zero vertical di
 | D | 4.0895 |
 | E | 2.7237 |
 | F | 3.4006 |
+{: .bridge-results}
 
 ![Exaggerated deformed truss compared with original geometry]({{ '/assets/images/bridge-deflection.svg' | relative_url }})
 
 *Figure 3. Vertical displacement from the matrix stiffness check, exaggerated 90 times; dashed lines show the original geometry. Horizontal displacement is omitted.*
 
-The maximum vertical nodal deflection is **4.089 mm at D**, approximately 16.4% of the 25 mm allowable limit. The central diagonal makes the deflection response asymmetric even though the principal gravity load is symmetric.
+The maximum vertical nodal deflection occurs at D:
+
+$
+\boxed{\delta_{\max}=4.0895\,\mathrm{mm}<25\,\mathrm{mm}}
+$
+
+This is approximately 16.4% of the allowable limit. The central diagonal makes the deflection response asymmetric even though the principal gravity load is symmetric.
 
 ## Total Structural Mass
 
-The mass of each tube is m = ρAL. For AC, m = 7850(427.26 × 10⁻⁶)(5) = 16.770 kg.
+The mass of each tube is determined from its material density, area and length:
+
+$
+\begin{aligned}
+m_i&=\rho A_i L_i\\
+m_{AC}&=7850(427.26\times10^{-6})(5)\\
+&=16.770\,\mathrm{kg}
+\end{aligned}
+$
 
 | Member | Mass per member (kg) |
 |---|---:|
@@ -203,10 +361,19 @@ The mass of each tube is m = ρAL. For AC, m = 7850(427.26 × 10⁻⁶)(5) = 16.
 | CD | 2.663 |
 | EF | 2.663 |
 | CF | 9.371 |
+{: .bridge-results}
 
-Total mass of one truss = ΣρAᵢLᵢ = 72.3075 kg.
+The total mass of the two longitudinal trusses is:
 
-Combined mass of the two longitudinal trusses = 2(72.3075) = **144.615 kg**, or **144.62 kg** rounded. This excludes the decking, transverse members, lateral bracing and joint hardware.
+$
+\begin{aligned}
+m_{\mathrm{truss}}&=\sum_{i=1}^{9}\rho A_i L_i=72.3075\,\mathrm{kg}\\
+m_{\mathrm{total}}&=2m_{\mathrm{truss}}\\
+&=\boxed{144.62\,\mathrm{kg}}
+\end{aligned}
+$
+
+ This excludes the decking, transverse members, lateral bracing and joint hardware.
 
 ## Design Development and Comparison
 
@@ -221,6 +388,7 @@ I initially used the pedestrian load alone to establish the internal forces and 
 | Minimum Euler buckling FOS | 2.167 | 2.064 |
 | Maximum vertical nodal deflection (mm) | 3.925 | 4.089 |
 | Mass of two selected trusses (kg) | 144.62 | 144.62 |
+{: .bridge-results}
 
 The increase in load is modest, but the buckling margin of CE becomes noticeably smaller. I elected to retain the selected dimensions rather than reduce the tension members further. Although their yielding margins suggest additional weight savings are possible, the nominal dimensions leave room for future connection design. I have not established a minimum-mass solution or verified that the selected tubes are commercially available. A more complete optimization would compare available sections under additional loading and stability constraints.
 
@@ -235,6 +403,7 @@ A smaller-tube alternative was evaluated for comparison, not adopted. The compre
 | Minimum Euler buckling FOS | 2.064 | 2.076 |
 | Maximum vertical nodal deflection (mm) | 4.089 | 6.426 |
 | Mass savings | — | 11.46% |
+{: .bridge-results}
 
 The alternative passes the same idealized checks and is lighter, but its much smaller tension tubes have not been checked for connection practicality or availability. I retained my original dimensions rather than adopt this alternative. This is a feasible design, not a demonstrated minimum-weight solution.
 
