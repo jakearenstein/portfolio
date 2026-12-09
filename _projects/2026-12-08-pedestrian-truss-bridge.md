@@ -4,13 +4,13 @@ math: true
 title: "Lightweight Pedestrian Truss Bridge"
 description: "Design and structural verification of a 12-meter steel truss bridge using statics, buckling, and deflection analysis."
 technologies: [Statics, Mechanics of Materials, Truss Analysis, Structural Design]
-image: /assets/images/bridge-opening-hand.svg
-imagealt: "Handwritten final truss member sizing diagram"
+image: /assets/images/bridge-concept-cover.svg
+imagealt: "Conceptual isometric drawing of the two longitudinal bridge trusses"
 featured: false
 ---
 
 <style>
-.project > .project-hero { width:100%; max-width:100%; height:auto !important; max-height:none !important; object-fit:contain !important; aspect-ratio:auto !important; display:block; }
+.project > .project-hero { width:100%; max-width:100%; height:auto !important; max-height:260px !important; object-fit:contain !important; aspect-ratio:auto !important; display:block; }
 .project .portfolio-figure { display:block; width:100%; height:auto; max-width:100%; margin:1rem auto; }
 .project mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0.35rem 0; }
 .project .bridge-table-wrap { width:100%; max-width:100%; overflow-x:auto; margin:1rem 0; }
@@ -19,8 +19,6 @@ featured: false
 .project .bridge-table-wrap th:first-child, .project .bridge-table-wrap td:first-child { text-align:left !important; }
 .project .bridge-table-wrap td:not(:first-child) { white-space:nowrap; }
 </style>
-
-*Figure 1. Original handwritten member sizing diagram. Labels indicate outside diameters in millimeters; all tubes have a 2 mm wall thickness.*
 
 ## Executive Summary
 
@@ -46,7 +44,11 @@ The final idealized design has a combined longitudinal truss mass of **144.62 kg
 
 The truss consists of six joints and nine members. The lower level has three 4 m panels, and the upper level is 3 m above the deck. A pin at A restrains both vertical and horizontal translations, while a roller at B restrains vertical translation only. The two trusses are spaced 2 m apart and receive equal load transfer. Deck framing and lateral bracing are conceptual and are not worried about in this analysis.
 
-The handwritten elevation above shows one longitudinal truss with three 4 m panels, a 3 m height, and a 12 m span.
+<img src="{{ '/assets/images/bridge-geometry-hand.jpg' | relative_url }}" alt="Original handwritten truss member sizing diagram" class="portfolio-figure">
+
+*Figure 1. Original handwritten member sizing diagram. Labels indicate outside diameters in millimeters; all tubes have a 2 mm wall thickness.*
+
+The elevation shows one longitudinal truss with three 4 m panels, a 3 m height, and a 12 m span.
 
 <div class="bridge-table-wrap" markdown="1">
 
