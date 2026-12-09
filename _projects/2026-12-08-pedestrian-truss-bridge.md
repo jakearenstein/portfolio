@@ -4,13 +4,13 @@ math: true
 title: "Lightweight Pedestrian Truss Bridge"
 description: "Design and structural verification of a 12-meter steel truss bridge using statics, buckling, and deflection analysis."
 technologies: [Statics, Mechanics of Materials, Truss Analysis, Structural Design]
-image: /assets/images/bridge-truzme-cover.svg
+image: /assets/images/bridge-truzme-thumbnail-v2.svg
 imagealt: "Truss analysis screenshot showing member forces and support reactions"
 featured: false
 ---
 
 <style>
-.project > .project-hero { width:100%; max-width:100%; height:auto !important; max-height:260px !important; object-fit:contain !important; aspect-ratio:auto !important; display:block; }
+.project > .project-hero { display:none !important; }
 .project .portfolio-figure { display:block; width:100%; height:auto; max-width:100%; margin:1rem auto; }
 .project mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0.35rem 0; }
 .project .bridge-table-wrap { width:100%; max-width:100%; overflow-x:auto; margin:1rem 0; }
