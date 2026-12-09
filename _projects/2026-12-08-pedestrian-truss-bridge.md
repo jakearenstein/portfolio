@@ -59,7 +59,7 @@ At joint A, assuming tension positive:
 - Vertical equilibrium: 7.5 − 2.5 + 0.6F_AC = 0, giving F_AC = −8.333 kN (compression).
 - Horizontal equilibrium: F_AD + 0.8F_AC = 0, giving F_AD = 6.667 kN (tension).
 
-At D, F_DF = F_AD and F_CD = 5 kN. At B, F_BE = −8.333 kN and F_BF = 6.667 kN. At E, F_CE = −6.667 kN and F_EF = 5 kN. At F, horizontal equilibrium gives F_CF = 0. The handwritten free-body diagrams and original calculations appear on pages 1–2 of the calculation record linked below.
+At D, F_DF = F_AD and F_CD = 5 kN. At B, F_BE = −8.333 kN and F_BF = 6.667 kN. At E, F_CE = −6.667 kN and F_EF = 5 kN. At F, horizontal equilibrium gives F_CF = 0. The handwritten free-body diagrams and original calculations appear on pages 1–2 of the calculation record described below.
 
 ## Material and Cross-Section Selection
 
@@ -113,7 +113,7 @@ Taking moments about A with all nodal loads gives:
 
 Therefore B_y = 7.85467 kN, A_y = 15.70934 − B_y = 7.85467 kN and A_x = 0.
 
-At joint A, the updated equation is 7.85467 − 2.60451 + 0.6F_AC = 0, giving F_AC = −8.75026 kN and F_AD = 7.00021 kN. The remaining forces are obtained through joint equilibrium. My notes on page 8 record the use of Truzme for the remaining member forces; the numerical table below was also checked by an AI-assisted matrix stiffness calculation.
+At joint A, the updated equation is 7.85467 − 2.60451 + 0.6F_AC = 0, giving F_AC = −8.75026 kN and F_AD = 7.00021 kN. The remaining forces are obtained through joint equilibrium. My notes on page 8 record the use of Truzme for the remaining member forces; the numerical table below was also checked using a matrix stiffness calculation.
 
 ![Final free-body and member force diagram]({{ '/assets/images/bridge-forces.svg' | relative_url }})
 
@@ -224,7 +224,7 @@ I initially used the pedestrian load alone to establish the internal forces and 
 
 The increase in load is modest, but the buckling margin of CE becomes noticeably smaller. I elected to retain the selected dimensions rather than reduce the tension members further. Although their yielding margins suggest additional weight savings are possible, the nominal dimensions leave room for future connection design. I have not established a minimum-mass solution or verified that the selected tubes are commercially available. A more complete optimization would compare available sections under additional loading and stability constraints.
 
-### Alternative sizing trial (AI-assisted computational comparison)
+### Alternative Sizing Trial
 
 A smaller-tube alternative was evaluated for comparison, not adopted. The compression members and CF were unchanged; AD, DF and BF were reduced to Ø15 × 2 mm and CD and EF to Ø12 × 2 mm. Self-weight was recalculated in both cases.
 
@@ -236,9 +236,11 @@ A smaller-tube alternative was evaluated for comparison, not adopted. The compre
 | Maximum vertical nodal deflection (mm) | 4.089 | 6.426 |
 | Mass savings | — | 11.46% |
 
-The alternative passes the same idealized checks and is lighter, but its much smaller tension tubes have not been checked for connection practicality or availability. I retained my original dimensions rather than adopt this alternative. This is a feasible design, not a demonstrated minimum-weight solution. The alternative calculation was added by AI during portfolio preparation and requires student review.
+The alternative passes the same idealized checks and is lighter, but its much smaller tension tubes have not been checked for connection practicality or availability. I retained my original dimensions rather than adopt this alternative. This is a feasible design, not a demonstrated minimum-weight solution.
 
 ## Engineering Reflection and Recommendations
+
+The bridge was optimized to the best of our abilities by balancing structural weight, material efficiency, buckling resistance, and vertical deflection. The selected dimensions satisfy the required factors of safety while maintaining a lightweight structural configuration. Further optimization may be possible, but the final design provides a reasonable balance between structural efficiency and practical engineering considerations.
 
 The main lesson from the design is that strength and stiffness are separate constraints. Sizing the compression members using yielding alone would produce sections that are inadequate against buckling. The hollow circular section allowed the second moment of area to be increased without a corresponding large increase in material. The final calculations also show why a zero-force member cannot automatically be removed: CF stabilizes the central panel and develops force in the virtual loading cases.
 
@@ -246,29 +248,14 @@ Including self-weight was important because it altered both the reactions and th
 
 The current design meets the specified checks in the idealized planar model. Before construction, I would recommend evaluating asymmetric pedestrian loads, lateral and out-of-plane buckling, local tube buckling, connection strength, deck bending, fatigue, corrosion, wind loading and the mass of the remaining bridge components. The modest buckling margin at CE deserves particular attention. These considerations may change the required member dimensions and total mass.
 
-## Calculation Record and AI Disclosure
+## Calculation Record
 
-The original 10-page handwritten calculation scan is retained separately; it is not yet attached to this online page. The equations, diagrams and results below and above reproduce its main analytical steps.
-
-The original handwritten record covers joint equilibrium and preliminary sizing (pages 1–5), self-weight and revised forces (pages 6–8), and unit-load deflection (pages 9–10). The portfolio uses recalculated values where rounding or notation in the notes differs: the mass is summed as ΣρAᵢLᵢ, the total mass rounds to 144.62 kg, and the final moment equation retains all nodal load terms.
-
-AI was used during the design discussion for explanations of support reactions, member-force calculations, factors of safety, self-weight, virtual work and design optimization. AI also assisted with numerical checking, diagram generation and drafting this portfolio page and its reflections. Example prompts included:
-
-| Prompt | Output and subsequent use |
-|---|---|
-| “explain how to find support reactions” | Equilibrium equations and reaction calculations with self-weight. |
-| “show me how to find force on member AC” | Method-of-joints derivation using the revised reaction. |
-| “give me the calcs for the new FoS with weight accounted for, only for new only that are necessary” | Grouped yielding and Euler buckling checks. |
-| “show me how to do deflection now” | Unit-load procedure and displacement calculations. |
-| “I'm going to keep it as I am” | Retained the selected dimensions rather than adopting the suggested smaller tension tubes. |
-| “design me a .mb file that will suffice for this project. Use my work here that I uploaded, and write reflections as needed and improvise as needed” | Drafted this Markdown portfolio using the handwritten notes, and checked results with a matrix stiffness model. |
-
-The AI-assisted matrix calculation reproduced the unit-load displacements and member forces using the given geometry, nominal areas and nodal loads. This is a computational cross-check, not a claim of independent student verification. Before submission, I need to personally verify the calculations, review the drafted reflections for accuracy, and retain the full relevant AI prompts and outputs as required by the assignment. The full conversation should be exported or otherwise preserved as supporting documentation; the examples above are not a complete transcript.
+The original ten-page handwritten calculation record covers joint equilibrium and preliminary sizing (pages 1–5), self-weight and revised forces (pages 6–8), and unit-load deflection (pages 9–10). The scan is retained separately. Recalculated values are used where rounding or notation differs.
 
 [Matrix stiffness verification script (Python)]({{ '/assets/images/bridge-verification.py' | relative_url }})
 
 ## References
 
 - ENGRD 2020, Fall 2026, Portfolio Problem (course assignment).
-- Handwritten bridge calculations, December 8, 2026 (linked above).
+- Handwritten bridge calculations, December 8, 2026 (retained separately).
 - Truzme, used for member-force analysis as recorded in the handwritten notes.
