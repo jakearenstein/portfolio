@@ -53,9 +53,9 @@ The elevation above specifies outside diameter × wall thickness in millimeters.
 
 The determinacy count is:
 
-$
+$$
 m+r=9+3=12=2j
-$
+$$
 
  The connected triangulated geometry is stable in the plane under the assumed supports. CF is necessary to prevent the central panel from becoming a mechanism, even though it carries no axial force in the selected symmetric gravity load case.
 
@@ -74,36 +74,36 @@ The total uniformly distributed pedestrian load is 30 kN. Each longitudinal trus
 
 Taking moments about A and applying force equilibrium:
 
-$
+$$
 \begin{aligned}
 \sum M_A&=12B_y-5(4)-5(8)-2.5(12)=0\\
 B_y&=7.5\,\mathrm{kN}\\
 \sum F_y&=A_y+B_y-15=0
 \end{aligned}
-$
+$$
 
-$
+$$
 \boxed{A_y=B_y=7.5\,\mathrm{kN},\quad A_x=0}
-$
+$$
 
 The inclined end members form 3–4–5 triangles:
 
-$
+$$
 \sin\theta=\frac35,\qquad \cos\theta=\frac45
-$
+$$
 
 ### Method of Joints
 
 At joint A, assuming tension positive:
 
-$
+$$
 \begin{aligned}
 \sum F_y&=7.5-2.5+0.6F_{AC}=0\\
 F_{AC}&=\boxed{-8.333\,\mathrm{kN}}\\
 \sum F_x&=F_{AD}+0.8F_{AC}=0\\
 F_{AD}&=\boxed{6.667\,\mathrm{kN}}
 \end{aligned}
-$
+$$
 
 A negative result indicates compression; a positive result indicates tension.
 
@@ -127,39 +127,39 @@ I selected hollow circular sections because moving material away from the centro
 
 For outside diameter D, inside diameter d and wall thickness 2 mm:
 
-$
+$$
 \begin{aligned}
 d&=D-2t\\
 A&=\frac{\pi}{4}(D^2-d^2)\\
 I&=\frac{\pi}{64}(D^4-d^4)
 \end{aligned}
-$
+$$
 
 ### Minimum Required Section Properties
 
 The preliminary minimum area is:
 
-$
+$$
 A_{\min}=\frac{FS\,|F|}{\sigma_y}=\frac{2|F|}{345}
-$
+$$
 
  For AC and BE, A_min = 48.31 mm²; for CE and the lower chord, 38.65 mm²; for CD and EF, 28.99 mm². Euler buckling, using an effective length factor of 1 for ideal pinned ends, requires:
 
-$
+$$
 I_{\min}=\frac{FS\,|F|(KL)^2}{\pi^2E}
-$
+$$
 
  The preliminary I_min is approximately 211,086 mm⁴ for AC/BE and 108,076 mm⁴ for CE.
 
 For AC, selecting an outside diameter of 70 mm and an inside diameter of 66 mm gives:
 
-$
+$$
 \begin{aligned}
 A_{AC}&=\frac{\pi}{4}(70^2-66^2)=427.26\,\mathrm{mm^2}\\
 I_{AC}&=\frac{\pi}{64}(70^4-66^4)\\
 &=247167.94\,\mathrm{mm^4}
 \end{aligned}
-$
+$$
 
 The remaining dimensions follow the same equations.
 
@@ -180,13 +180,13 @@ CF was assigned a nominal 40 mm tube to retain rigidity. Its zero-force result d
 
 The weight of each member is calculated using its actual section area:
 
-$
+$$
 \begin{aligned}
 W_i&=\rho A_iL_ig\\
 W_{AC}&=7850(427.26\times10^{-6})(5)(9.81)\\
 &=164.51\,\mathrm{N}
 \end{aligned}
-$
+$$
 
  Half of each member's weight is assigned to each endpoint, preserving the ideal pin-jointed loading model. The total member weight per truss is 0.70934 kN.
 
@@ -204,29 +204,29 @@ $
 
 Taking moments about A with all nodal loads gives:
 
-$
+$$
 \begin{aligned}
 0={}&12B_y-4(0.19258+5.05758)\\
 &-8(0.14661+5.10355)-12(2.60451)\\
 B_y={}&7.85467\,\mathrm{kN}
 \end{aligned}
-$
+$$
 
-$
+$$
 \boxed{A_y=B_y=7.85467\,\mathrm{kN},\quad A_x=0}
-$
+$$
 
 ### Updated Member Forces
 
 At joint A:
 
-$
+$$
 \begin{aligned}
 0&=7.85467-2.60451+0.6F_{AC}\\
 F_{AC}&=-8.75026\,\mathrm{kN}\\
 F_{AD}&=-0.8F_{AC}=7.00021\,\mathrm{kN}
 \end{aligned}
-$
+$$
 
  The remaining forces are obtained through joint equilibrium. My notes on page 8 record the use of Truzme for the remaining member forces; the numerical table below was also checked using a matrix stiffness calculation.
 
@@ -253,19 +253,19 @@ $
 
 Yielding is checked for every loaded member; Euler buckling is checked for compression members.
 
-$
+$$
 FS_y=\frac{\sigma_y A}{|F|},\qquad FS_b=\frac{\pi^2EI}{|F|(KL)^2}
-$
+$$
 
 For AC, using the actual force and section properties:
 
-$
+$$
 \begin{aligned}
 FS_{y,AC}&=\frac{345(427.26)}{8750.26}=16.846\\
 FS_{b,AC}&=\frac{\pi^2(200000)(247167.94)}{8750.26(5000)^2}\\
 &=\boxed{2.230}
 \end{aligned}
-$
+$$
 
 | Member | Axial stress magnitude (MPa) | Yielding FOS | Euler buckling FOS | Governing FOS |
 |---|---:|---:|---:|---:|
@@ -286,20 +286,20 @@ The minimum factor of safety is **2.064**, governed by Euler buckling of CE. The
 
 I used the unit-load method to calculate vertical displacement. A downward 1 N virtual load is applied at the joint of interest, with the actual loads removed. The virtual reactions for a load at D are A_y′ = 2/3 N and B_y′ = 1/3 N. The virtual member force coefficients follow from the same joint equilibrium equations used in the real load case.
 
-$
+$$
 \delta_j=\sum_{i=1}^{9}\frac{N_i n_{ij}L_i}{A_iE}
-$
+$$
 
 Here N is the real member force in N, n is the virtual member force per unit load, L is in mm, A is in mm², and E is in N/mm². Positive displacement is downward.
 
 For AC under a virtual load at D, the virtual coefficient is −10/9. Its contribution is:
 
-$
+$$
 \begin{aligned}
 \delta_{D,AC}&=\frac{(-8750.26)(-10/9)(5000)}{427.26(200000)}\\
 &=0.5689\,\mathrm{mm}
 \end{aligned}
-$
+$$
 
 | Member | n for C | n for D | n for E | n for F | Contribution at D (mm) |
 |---|---:|---:|---:|---:|---:|
@@ -332,9 +332,9 @@ Summing the contributions gives δ_D = 4.08948 mm. A and B have zero vertical di
 
 The maximum vertical nodal deflection occurs at D:
 
-$
+$$
 \boxed{\delta_{\max}=4.0895\,\mathrm{mm}<25\,\mathrm{mm}}
-$
+$$
 
 This is approximately 16.4% of the allowable limit. The central diagonal makes the deflection response asymmetric even though the principal gravity load is symmetric.
 
@@ -342,13 +342,13 @@ This is approximately 16.4% of the allowable limit. The central diagonal makes t
 
 The mass of each tube is determined from its material density, area and length:
 
-$
+$$
 \begin{aligned}
 m_i&=\rho A_i L_i\\
 m_{AC}&=7850(427.26\times10^{-6})(5)\\
 &=16.770\,\mathrm{kg}
 \end{aligned}
-$
+$$
 
 | Member | Mass per member (kg) |
 |---|---:|
@@ -365,13 +365,13 @@ $
 
 The total mass of the two longitudinal trusses is:
 
-$
+$$
 \begin{aligned}
 m_{\mathrm{truss}}&=\sum_{i=1}^{9}\rho A_i L_i=72.3075\,\mathrm{kg}\\
 m_{\mathrm{total}}&=2m_{\mathrm{truss}}\\
 &=\boxed{144.62\,\mathrm{kg}}
 \end{aligned}
-$
+$$
 
  This excludes the decking, transverse members, lateral bracing and joint hardware.
 
