@@ -447,8 +447,6 @@ The current design meets the specified checks in the idealized planar model. Bef
 
 The ten-page handwritten record includes preliminary joint calculations and member sizing (pages 1–5), self-weight and revised forces (pages 6–8), and vertical deflection (pages 9–10). The original scans are retained separately; the typeset calculations above reproduce the principal results.
 
-[Matrix stiffness verification script]({{ '/assets/images/bridge-verification.py' | relative_url }})
-
 ## References
 
 - Handwritten bridge calculations, December 8, 2026.
